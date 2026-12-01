@@ -9,7 +9,7 @@
 //                      すでに摘発されていれば摘発時の最終手取り額。5年目は実際の結果
 const { chromium } = require('playwright');
 const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../docs/shop/index.html') + '?test=1';
+const URL = 'file://' + path.resolve(__dirname, '../docs/shop/index.html') + '?test=1&autoplay';
 const N = +process.argv[2] || 40, FUND = 5000;
 const strategies = [
   { name: '健全（預入のみ）', style: 'deposit' },

@@ -16,7 +16,7 @@ if (process.env.ONLY) { const re = new RegExp(process.env.ONLY); for (let i = co
     const p = await b.newPage();
     while (k < jobs.length){
       const j = jobs[k++];
-      await p.goto('http://127.0.0.1:8765/shop/?test=1');
+      await p.goto('http://127.0.0.1:8765/shop/?test=1&autoplay');
       await p.waitForFunction(() => window.__shop);
       await p.evaluate(([c, s]) => __shop.start({ ...c, seed: s }), [j.c.cfg, j.seed]);
       await p.waitForFunction(() => __shop.state().over && (__shop.state().over !== "complete" || __shop.state().sale != null), null, { timeout: 180000 });

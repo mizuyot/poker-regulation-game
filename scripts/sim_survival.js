@@ -12,7 +12,7 @@ const TABLES = (process.env.TABLES || '3,5,8,11,12').split(',').map(Number);
   for (const [loc] of LOCS) for (const t of TABLES) for (let i = 0; i < N; i++) jobs.push({ loc, t, seed: 'S' + String(i).padStart(4, '0') });
   const res = {}; let k = 0;
   async function w(){ const p = await b.newPage(); while (k < jobs.length){ const j = jobs[k++];
-    await p.goto('file://' + FILE + '?test=1'); await p.waitForFunction(() => window.__shop);
+    await p.goto('file://' + FILE + '?test=1&autoplay'); await p.waitForFunction(() => window.__shop);
     await p.evaluate(([c, s]) => __shop.start({ style: 'deposit', ...c, seed: s }), [{ loc: j.loc, tables: j.t, interior: process.env.INTERIOR || 'simple', edu: process.env.EDU || '10' }, j.seed]);
     await p.waitForFunction(() => __shop.state().over && (__shop.state().over !== 'complete' || __shop.state().sale != null), null, { timeout: 120000 });
     const r = await p.evaluate(() => ({ over: __shop.state().over, amt: __shop.state().finalAmount || 0, cash0: 0 }));

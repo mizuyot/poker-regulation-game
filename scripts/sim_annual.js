@@ -4,7 +4,7 @@
 //       黒・コインで k 年稼いでから健全に切り替えて5年目まで持つ
 const { chromium } = require('playwright');
 const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../docs/shop/index.html') + '?test=1';
+const URL = 'file://' + path.resolve(__dirname, '../docs/shop/index.html') + '?test=1&autoplay';
 const N = +process.argv[2] || 24;
 const base = { loc: 'metro', tables: 5 };
 const ALL = [

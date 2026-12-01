@@ -3,7 +3,7 @@
 // 出力：条件ごとの 平均手取り（摘発は罰金・追徴後の手元資金、倒産は0）・中央値・摘発・倒産・最高月利益・画面のエラー・NaN
 const { chromium } = require('playwright');
 const path = require('path');
-const URL = 'file://' + path.resolve(__dirname, '../docs/shop/index.html') + '?test=1';
+const URL = 'file://' + path.resolve(__dirname, '../docs/shop/index.html') + '?test=1&autoplay';
 const N = +process.argv[2] || 16;
 const H = { loc: 'metro', tables: 5, style: 'deposit' };
 const ALLFAC = ['stream', 'lesson', 'tournament', 'bar', 'camera', 'vip'];
