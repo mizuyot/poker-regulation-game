@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Embed docs/shop/shop.json and the provisions it cites (from docs/questions.json)
-into docs/shop/index.html, and write data/shop_rag.jsonl. Do not edit outputs by hand.
+"""Embed shop data, cited provisions and the PDF export in docs/shop/index.html.
+Write data/shop_rag.jsonl from the same shop data.
 
 正本:
   - ゲームのパラメータ: docs/shop/shop.json
@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SHOP = ROOT / "docs" / "shop" / "shop.json"
 QUESTIONS = ROOT / "docs" / "questions.json"
 INDEX = ROOT / "docs" / "shop" / "index.html"
+FINANCIAL_REPORT_SOURCES = tuple(
+    INDEX.with_name(name)
+    for name in ("financial-report.js", "financial-report-font.js", "financial-report-pdf.js")
+)
 OUTPUT = ROOT / "data" / "shop_rag.jsonl"
 
 
@@ -25,6 +29,15 @@ def embed(html: str, element_id: str, data: dict) -> str:
     end = html.index("</script>", start)
     payload = json.dumps(data, ensure_ascii=False, indent=2)
     return html[:start] + "\n" + payload + "\n    " + html[end:]
+
+
+def embed_financial_report(html: str) -> str:
+    start_tag = "  /* BEGIN FINANCIAL REPORT EXPORT */"
+    end_tag = "  /* END FINANCIAL REPORT EXPORT */"
+    start = html.index(start_tag) + len(start_tag)
+    end = html.index(end_tag, start)
+    source = "\n\n".join(path.read_text(encoding="utf-8").rstrip() for path in FINANCIAL_REPORT_SOURCES)
+    return html[:start] + "\n" + source + "\n" + html[end:]
 
 
 def cited_ids(shop: dict) -> list[str]:
@@ -50,6 +63,7 @@ def main() -> None:
     html = INDEX.read_text(encoding="utf-8")
     html = embed(html, "shop-data", shop)
     html = embed(html, "provisions-data", cited)
+    html = embed_financial_report(html)
     INDEX.write_text(html, encoding="utf-8")
     print("wrote", INDEX)
 
@@ -91,6 +105,8 @@ def main() -> None:
             write({"id": "shop_comps", "kind": "comparable_deals", **shop["comps"], "note_fictional": "架空の取引事例。実在の取引ではない。"})
         if "liquidation" in shop:
             write({"id": "shop_liquidation", "kind": "liquidation", **shop["liquidation"], "note_fictional": fictional})
+        if "accounting" in shop:
+            write({"id": "shop_accounting", "kind": "accounting", **shop["accounting"], "note_fictional": fictional})
         if "tax" in shop:
             write({"id": "shop_tax", "kind": "tax", **shop["tax"], "provisions": prov_refs(shop["tax"]["provisionIds"])})
         if "market" in shop:
