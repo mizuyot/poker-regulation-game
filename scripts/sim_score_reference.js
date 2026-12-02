@@ -48,7 +48,7 @@ const sandbox = vm.createContext({
 vm.runInContext(script.slice(0, bootstrap) + `
   note = hide = resetScene = () => {};
   show = (_, initialize) => initialize?.();
-  makeShareImage = async () => "";
+  prepareResultImage = () => {};
   loadGlobal = () => {};
   window.playReference = (config) => {
     startGame(config);
