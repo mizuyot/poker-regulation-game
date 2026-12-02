@@ -182,15 +182,15 @@ const financialReportPdf = (() => {
       const period = year.months ? `${year.months}か月` : "未到達";
       canvas.text(period, center, start + 19, 8.2, "center");
     }
-    let top = start + 23, visibleRows = 0;
-    for (const entry of rows){
+    let top = start + 23;
+    for (const [index, entry] of rows.entries()){
+      if (index % 2 === 0) canvas.fill(LEFT, top, TABLE_WIDTH, ROW);
+      if (index === 0) canvas.line(LEFT, RIGHT, top);
       if (!entry){
         top += ROW;
         continue;
       }
       const { label, key, indent = 0, percentage } = entry;
-      if (visibleRows % 2 === 0) canvas.fill(LEFT, top, TABLE_WIDTH, ROW);
-      if (visibleRows === 0) canvas.line(LEFT, RIGHT, top);
       if (entry.total) canvas.line(NUMERIC_LEFT, RIGHT, top);
       const labelX = LEFT + 5 + indent * 8;
       canvas.text(label, labelX, top + ROW_BASELINE, BODY_SIZE, "left", NUMERIC_LEFT - labelX - 3);
@@ -201,7 +201,6 @@ const financialReportPdf = (() => {
         canvas.text(formatAmount(amount, percentage), valueX, top + ROW_BASELINE, BODY_SIZE, "right", YEAR_COLUMN - 6);
       }
       top += ROW;
-      visibleRows += 1;
     }
     canvas.line(NUMERIC_LEFT, RIGHT, top);
     return top;

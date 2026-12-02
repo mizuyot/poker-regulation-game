@@ -11213,15 +11213,15 @@ const financialReportPdf = (() => {
       const period = year.months ? `${year.months}か月` : "未到達";
       canvas.text(period, center, start + 19, 8.2, "center");
     }
-    let top = start + 23, visibleRows = 0;
-    for (const entry of rows){
+    let top = start + 23;
+    for (const [index, entry] of rows.entries()){
+      if (index % 2 === 0) canvas.fill(LEFT, top, TABLE_WIDTH, ROW);
+      if (index === 0) canvas.line(LEFT, RIGHT, top);
       if (!entry){
         top += ROW;
         continue;
       }
       const { label, key, indent = 0, percentage } = entry;
-      if (visibleRows % 2 === 0) canvas.fill(LEFT, top, TABLE_WIDTH, ROW);
-      if (visibleRows === 0) canvas.line(LEFT, RIGHT, top);
       if (entry.total) canvas.line(NUMERIC_LEFT, RIGHT, top);
       const labelX = LEFT + 5 + indent * 8;
       canvas.text(label, labelX, top + ROW_BASELINE, BODY_SIZE, "left", NUMERIC_LEFT - labelX - 3);
@@ -11232,7 +11232,6 @@ const financialReportPdf = (() => {
         canvas.text(formatAmount(amount, percentage), valueX, top + ROW_BASELINE, BODY_SIZE, "right", YEAR_COLUMN - 6);
       }
       top += ROW;
-      visibleRows += 1;
     }
     canvas.line(NUMERIC_LEFT, RIGHT, top);
     return top;
@@ -11390,6 +11389,7 @@ function finish(kind){
       </figure>
       <div class="result-actions">
         <button class="btn primary" type="button" id="saveResultImage" disabled>画像を保存・共有</button>
+        <button class="btn" type="button" id="openFinancialReportBtn" title="別タブで表示">PDFで決算書を表示</button>
       </div>
       <p class="muted" id="resultImageStatus" role="status" hidden></p>
       <div class="result-actions result-replay-actions">
@@ -11403,7 +11403,6 @@ function finish(kind){
         <button type="button" class="result-detail-row" data-result-panel="resultScoreDialog" aria-haspopup="dialog">成績分布</button>
         ${kind === "complete" && S.val ? '<button type="button" class="result-detail-row" data-result-panel="resultValuationDialog" aria-haspopup="dialog">売却評価レポート</button>' : ""}
         <button type="button" class="result-detail-row" data-result-panel="resultReviewDialog" aria-haspopup="dialog">プレイの振り返り</button>
-        <button type="button" class="result-detail-row" id="openFinancialReportBtn" title="別タブで表示">PDFで決算書を表示</button>
       </div>
       <p class="muted" id="financialReportStatus" role="status" hidden></p>
     </section>
