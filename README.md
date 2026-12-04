@@ -32,7 +32,7 @@ python3 scripts/build_rag.py   # docs/questions.json → data/questions_rag.json
 
 ゲーム内の換金営業は月次の基本発覚率4％から始まり、発覚すると逮捕される。営業時間外・無許可・賞品提供などの風営法違反は、初回の発覚で業務改善命令、2回目で逮捕となる。逮捕時は違反営業中の累計利益の50％と借入残高を手元資金から差し引く。設定値は [shop.json](docs/shop/shop.json)、設計の経緯は [設計メモ](docs/shop/DESIGN.md) に記載している。
 
-- [yotabot.com 本番版](https://yotabot.com/poker-shop/)では、プレイ終了時にサーバーが最終手取りを再計算し、全国ランキングへ匿名で自動集計する。
+- [Green Table 本番版](https://green-table.biz/)では、プレイ終了時にサーバーが最終手取りを再計算し、全国ランキングへ匿名で自動集計する。
 - [GitHub Pages版](https://mizuyot.github.io/poker-regulation-game/shop/)では、端末内ランキングを利用できる。
 
 ```bash
